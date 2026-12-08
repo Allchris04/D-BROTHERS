@@ -55,9 +55,8 @@ body{margin:0;
 }
 .desktop-nav a:hover,
 
-.footer-links a:hover{
-    color:#ffffff
-}
+
+
 .nav-actions{
     display:flex;
     gap:10px
@@ -186,10 +185,18 @@ body{margin:0;
     top:24px;
     right:24px}
 .food-visual{
-    height:285px;
+    height:300px;
     display:grid;
     place-items:center;
     position:relative}
+   .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 40px;
+}
 .plate{
     width: 400px;
     height:205px;
@@ -267,8 +274,12 @@ body{margin:0;
     font-weight:700;
     cursor:pointer
 }
-.filter.active,.filter:hover{
-    background:var(--primary);
+.filter:hover{
+    background:#c7b058;
+}
+
+.filter.active{
+    background:#CCA300;
     color:#fff;
     border-color:var(--primary)
 }
@@ -289,16 +300,34 @@ body{margin:0;
     transform:translateY(-5px);
     box-shadow:var(--shadow)
 }
-.menu-img{
-    width: 50%;
-    height: 250px;
+
+
+/* Wadah gambar menu */
+.menu-img {
+    width: 100%;
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    background: #FFF8EF;
+}
+
+/* Ukuran gambar di dalam menu */
+.menu-img img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: center;
-    background:linear-gradient(135deg,#dceeff,#f8fbff);
-    display:block;
-    font-size:78px;
-    position:grid
-} 
+    display: block;
+}
+
+/* Label favorit */
+.menu-img .tag {
+    position: absolute;
+    z-index: 2;
+    top: 13px;
+    left: 13px;
+}
+
 
 
 .tag{
@@ -364,7 +393,7 @@ body{margin:0;
     max-width:620px}
 .light{
     background:#fff;
-    color:var(--primary);
+    color:#7A6200;
     white-space:nowrap}
 .about{
     background:#fff}
@@ -427,8 +456,9 @@ body{margin:0;
 .social{
     background:#f6f8fb}
 .social-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
     gap:15px}
 .social-card{
     background:#fff;
@@ -438,7 +468,10 @@ body{margin:0;
     display:flex;
     align-items:center;
     gap:12px;
-    transition:.2s}
+    transition:.2s;
+    flex:0 1 340px;   /* <- tambah ini */
+    max-width:100%;   /* <- dan ini */
+    background:#fff;}
 .social-card:hover{
     transform:translateY(-3px);
     box-shadow:var(--shadow)}
@@ -483,7 +516,9 @@ footer{
 .footer-links{
     display:flex;
     gap:25px;
-    color:#ffffff}
+    color:#f6f8fb}
+.footer-links a:hover{
+    color:#fff}
 .copyright{
     margin-top:35px;
     padding-top:18px;
@@ -543,6 +578,7 @@ footer{
 .cart-item .mini{
     width:58px;
     height:58px;
+    flex:none;
     border-radius:13px;
     background:#edf4fb;
     display:grid;
@@ -653,7 +689,7 @@ footer{
     .hero{padding:55px 0}
     .hero-card{min-height:350px}
     .menu-grid{grid-template-columns:repeat(2,1fr)}
-    .social-grid{grid-template-columns:repeat(2,1fr)}
+    
     .about-grid{gap:35px}
     .about-image{min-height:300px}
     .features{grid-template-columns:1fr}
@@ -667,7 +703,7 @@ footer{
     .hero h1{
         font-size:39px}
     .menu-grid{grid-template-columns:1fr}
-    .social-grid{grid-template-columns:1fr}
+    
     .hero-actions{flex-direction:column}
     .btn{width:100%}
     .hero-card{min-height:330px}
